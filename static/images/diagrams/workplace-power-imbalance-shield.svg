@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-labelledby="bossTitle bossDesc">
+  <title id="bossTitle">Peer Confrontation Trap vs. Tactical Upward Maintenance Under Power Imbalance</title>
+  <desc id="bossDesc">Diagram showing why direct emotional confrontation often triggers retaliation under hierarchical power asymmetry, whereas neutral written alignment trails, lateral visibility, and off-hours detachment protect paycheck and mental health.</desc>
+  <rect width="820" height="350" rx="14" fill="#f6f1e8"/>
+  <rect x="16" y="16" width="788" height="318" rx="10" fill="#fffdf9" stroke="#d9d0c1"/>
+
+  <text x="36" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#b54826" letter-spacing="1">ASYMMETRIC WORKPLACE POWER PROTOCOL (TEPPER / EINARSEN)</text>
+  <text x="36" y="73" font-family="Georgia, serif" font-size="20" font-weight="600" fill="#1c1917">Why Peer Boundary Scripts Backfire on Volatile Bosses — and What Protects You</text>
+
+  <!-- Left Trigger: Hierarchical Squeeze -->
+  <rect x="36" y="112" width="195" height="106" rx="8" fill="#ede6da" stroke="#bfb39f" stroke-width="1.5"/>
+  <text x="50" y="135" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#57534e">1. ASYMMETRIC TRIGGER</text>
+  <text x="50" y="156" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#1c1917">• Shifting verbal goalposts</text>
+  <text x="50" y="175" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#1c1917">• Public blame / credit grab</text>
+  <text x="50" y="194" font-family="Source Sans 3, sans-serif" font-size="12" fill="#b54826" font-weight="600">Boss holds pay / PIP / review</text>
+
+  <!-- Top Branch: Naive Peer Confrontation -->
+  <rect x="278" y="96" width="242" height="88" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="5,3" stroke-width="1.5"/>
+  <text x="292" y="118" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#991b1b">TRAP: UNDOCUMENTED CONFRONTATION</text>
+  <text x="292" y="139" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">Verbal pushback or venting to HR</text>
+  <text x="292" y="156" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">without timestamped business proof</text>
+  <text x="292" y="173" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#991b1b" font-weight="600">→ Triggers ego threat &amp; retaliation</text>
+
+  <!-- Bottom Branch: Tactical Upward Shield -->
+  <rect x="278" y="202" width="242" height="106" rx="8" fill="#e4efe9" stroke="#1d4b3b" stroke-width="1.8"/>
+  <text x="292" y="224" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1d4b3b">SKILL: TACTICAL UPWARD SHIELD</text>
+  <text x="292" y="245" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">• Polite “Per our chat” recap email</text>
+  <text x="292" y="263" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">• Trade-off framing + lateral CCs</text>
+  <text x="292" y="281" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">• Low emotional fuel (“Gray Rock”)</text>
+  <text x="292" y="298" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#133529" font-weight="700">→ Locks facts without ego clash</text>
+
+  <!-- Right Outcome Box -->
+  <rect x="562" y="194" width="220" height="118" rx="8" fill="#fbf7ee" stroke="#1d4b3b" stroke-width="1.5"/>
+  <text x="576" y="217" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#b54826">3. DUAL-HORIZON PROTECTION</text>
+  <text x="576" y="239" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">1. Short term: Paycheck &amp; record</text>
+  <text x="576" y="256" font-family="Source Sans 3, sans-serif" font-size="12" fill="#57534e">   protected by neutral audit trail</text>
+  <text x="576" y="277" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1c1917">2. Evening: Sonnentag detachment</text>
+  <text x="576" y="294" font-family="Source Sans 3, sans-serif" font-size="12" fill="#1d4b3b" font-weight="600">   saves energy for clean exit</text>
+
+  <path d="M231 142 L276 142" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="276,142 268,137 268,147" fill="#dc2626"/>
+  <path d="M231 190 L254 190 L254 254 L276 254" stroke="#1d4b3b" stroke-width="2.2" fill="none"/>
+  <polygon points="276,254 268,249 268,259" fill="#1d4b3b"/>
+  <path d="M520 254 L560 254" stroke="#1d4b3b" stroke-width="2.2"/>
+  <polygon points="560,254 552,249 552,259" fill="#1d4b3b"/>
+</svg>

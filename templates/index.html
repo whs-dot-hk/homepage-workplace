@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}WHS Workplace Psychology — Difficult Bosses, Power Imbalance, PIP Defense &amp; Burnout{% endblock %}
+{% block description %}{{ config.description }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "WHS Workplace Psychology",
+    "alternateName": "WHS Workplace Psychology & Power-Imbalance Workbook",
+    "url": "{{ config.extra.site_url }}/",
+    "description": {{ config.description | json_encode | safe }},
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Person",
+      "name": {{ config.extra.author_name | json_encode | safe }},
+      "jobTitle": {{ config.extra.author_role | json_encode | safe }},
+      "url": "{{ config.extra.site_url }}/about/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Workplace Psychology & Employee Self-Defense Curriculum",
+    "itemListElement": [
+      {% for cat in config.extra.categories %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "name": {{ cat.title | json_encode | safe }},
+        "url": "{{ config.extra.site_url }}/{{ cat.slug }}/"
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+]
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="editorial-opener">
+  <div class="wrap opener-grid">
+    <div>
+      <p class="kicker">Applied Organizational Psychology · 24 Printable Workplace Protocols</p>
+      <h1 class="display-headline">Survive Difficult Bosses, Navigate Power Imbalances &amp; Protect Your Sanity at Work</h1>
+      <p class="lead-paragraph">
+        Standard therapy boundary slogans get you retaliated against when one person controls your paycheck, performance rating, or visa. Every guide here translates peer-reviewed organizational behavior and CBT science into calm C.Y.A. email scripts, PIP defenses, and evening detachment habits.
+      </p>
+
+      <div class="finder-box" role="search" aria-label="Instant workplace protocol search">
+        <label class="finder-label" for="protocol-finder-input">Search 24 Workplace Scripts, PIP Guides &amp; CBT Worksheets</label>
+        <div class="finder-input-row">
+          <input id="protocol-finder-input" class="finder-input" type="search" placeholder="Try: toxic boss, PIP, micromanager, HR, stolen credit, skip-level, 4:45 PM Slack, burnout..." autocomplete="off">
+        </div>
+        <div id="protocol-finder-results" class="finder-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="doorways-ledger" aria-label="Immediate workplace situation pathways">
+      <p class="kicker" style="margin-bottom:0.25rem;">Triage Your Work Situation</p>
+      <h2 class="doorways-title">Six High-Stakes Workplace Traps</h2>
+      <p class="doorways-sub">Jump directly to the exact script and documentation playbook you need today:</p>
+      <ul class="doorway-list">
+        <li class="doorway-item">
+          <a href="/bad-bosses-power/surviving-toxic-boss-power-imbalance-paper-trail-protocol/">
+            <span>“My boss changes verbal instructions, blames me, and I can’t quit yet.”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+        <li class="doorway-item">
+          <a href="/office-politics-pip/unfair-pip-performance-improvement-plan-survival-exit-guide/">
+            <span>“I was just handed a surprise or unfair PIP—how do I protect myself?”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+        <li class="doorway-item">
+          <a href="/bad-bosses-power/going-to-hr-about-toxic-boss-documentation-reality/">
+            <span>“Should I go to HR about my manager, or will it backfire on me?”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+        <li class="doorway-item">
+          <a href="/bad-bosses-power/micromanager-psychology-preemptive-signaling-autonomy/">
+            <span>“An anxious micromanager hovers over every detail and kills my focus.”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+        <li class="doorway-item">
+          <a href="/work-anxiety-overthinking/breaking-catastrophic-thinking-cbt-decatastrophizing-protocol/">
+            <span>“One cryptic ‘Got 10 mins tomorrow?’ Slack ping ruined my whole evening.”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+        <li class="doorway-item">
+          <a href="/burnout-career-exit/values-clarification-act-decision-matrix-life-direction/">
+            <span>“I’m burned out—how do I decide whether to push back, transfer, or quit?”</span>
+            <span class="doorway-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="workbook-strip" aria-labelledby="wb-showcase-heading">
+  <div class="wrap">
+    <div class="workbook-strip-head">
+      <div>
+        <p class="kicker" style="margin-bottom:0.2rem;">100% Client-Side Browser Tools · Zero Corporate IT / Server Leaks</p>
+        <h2 id="wb-showcase-heading" class="chapter-title" style="font-size:1.6rem;">Private Workplace Self-Defense &amp; CBT Workbook</h2>
+      </div>
+      <a class="btn-outline" href="/toolkit/">Open Full 3-Tool Workbook →</a>
+    </div>
+
+    <div class="workbook-cards">
+      <a class="wb-card" href="/toolkit/#incident-ledger">
+        <div>
+          <span class="kicker" style="margin-bottom:0.15rem;">Tool 01 · Documentation &amp; Upward Defense</span>
+          <h3>C.Y.A. Incident Ledger &amp; Recap Email Builder</h3>
+          <p>Log camera-level facts privately in your personal browser and instantly draft a polite, non-adversarial “Per our 1:1” alignment email that locks down shifting specs.</p>
+        </div>
+        <span class="wb-card-cta">Draft Alignment Email →</span>
+      </a>
+
+      <a class="wb-card" href="/toolkit/#thought-record">
+        <div>
+          <span class="kicker" style="margin-bottom:0.15rem;">Tool 02 · Performance Anxiety Reset</span>
+          <h3>7-Column Workplace CBT Thought Record</h3>
+          <p>Defuse 4:45 PM Slack mind-reading, PIP catastrophizing, and harsh imposter self-attacks by auditing objective performance evidence step by step.</p>
+        </div>
+        <span class="wb-card-cta">Run Thought Audit →</span>
+      </a>
+
+      <a class="wb-card" href="/toolkit/#breathing-grounding">
+        <div>
+          <span class="kicker" style="margin-bottom:0.15rem;">Tool 03 · Pre-1:1 &amp; Meeting Composure</span>
+          <h3>60-Second Autonomic Sigh &amp; Desk Anchor</h3>
+          <p>Lower heart-rate spikes right before unmuting in an executive review or responding to a hostile Slack thread using a guided Physiological Sigh pacer.</p>
+        </div>
+        <span class="wb-card-cta">Launch Calm Pacer →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  {% for cat in config.extra.categories %}
+  {% set cat_sec = get_section(path=cat.slug ~ "/_index.md") %}
+  {% if cat_sec.pages %}
+  <section class="chapter-section" aria-labelledby="chapter-{{ cat.slug }}">
+    <div class="chapter-header">
+      <div>
+        <span class="kicker" style="margin-bottom:0.25rem;">Chapter 0{{ loop.index }} · {{ cat.eyebrow }}</span>
+        <h2 id="chapter-{{ cat.slug }}" class="chapter-title">
+          <a href="/{{ cat.slug }}/">{{ cat.title }}</a>
+        </h2>
+      </div>
+      <div>
+        <p class="chapter-desc">{{ cat.desc }}</p>
+        <a href="/{{ cat.slug }}/" style="display:inline-block;margin-top:0.45rem;font-size:0.88rem;font-weight:700;">Explore Chapter 0{{ loop.index }} ({{ cat_sec.pages | length }} protocols) →</a>
+      </div>
+    </div>
+
+    <div class="dossier-grid">
+      {% for page in cat_sec.pages %}
+      {% include "partials/article-card.html" %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+
+<script id="protocol-index-data" type="application/json">
+[
+{% set_global first_entry = true %}
+{% for cat in config.extra.categories %}
+  {% set cat_sec = get_section(path=cat.slug ~ "/_index.md") %}
+  {% for p in cat_sec.pages %}
+    {% if not first_entry %},{% endif %}
+    {% set_global first_entry = false %}
+    {"t": {{ p.title | json_encode | safe }}, "d": {{ p.description | json_encode | safe }}, "u": "/{{ cat.slug }}/{{ p.slug }}/", "c": {{ cat.title | json_encode | safe }}, "m": {{ p.extra.modality | default(value="Workplace Protocol") | json_encode | safe }}, "w": {{ p.extra.worksheet | default(value="Guided Script") | json_encode | safe }}}
+  {% endfor %}
+{% endfor %}
+]
+</script>
+{% endblock %}

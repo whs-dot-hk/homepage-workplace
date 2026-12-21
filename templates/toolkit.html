@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock %}
+{% block description %}{{ section.description }}{% endblock %}
+{% block og_title %}{{ section.title }} — {{ config.title }}{% endblock %}
+{% block og_description %}{{ section.description }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": {{ section.title | json_encode | safe }},
+  "description": {{ section.description | json_encode | safe }},
+  "url": "{{ config.extra.site_url }}/toolkit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (Browser)",
+  "author": {
+    "@type": "Person",
+    "name": {{ config.extra.author_name | json_encode | safe }},
+    "url": "{{ config.extra.site_url }}/about/"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<header class="chapter-hero">
+  <div class="wrap">
+    <nav class="crumb-trail" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Private Workplace Self-Defense Workbook</span>
+    </nav>
+    <p class="kicker">100% Client-Side Browser Execution · Zero Data Sent to Any Server or Employer</p>
+    <h1 class="display-headline" style="font-size:clamp(1.95rem,3.4vw,2.7rem);">{{ section.title }}</h1>
+    <p class="lead-paragraph" style="margin-bottom:0;">{{ section.description }}</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding:1.25rem 0 4rem;">
+  <div class="toolkit-tabs" role="tablist" aria-label="Workplace Self-Defense Tools">
+    <button class="toolkit-tab" role="tab" id="tab-btn-ledger" aria-selected="true" aria-controls="pane-ledger" data-target="pane-ledger">
+      01. C.Y.A. Incident &amp; Alignment Email Builder
+    </button>
+    <button class="toolkit-tab" role="tab" id="tab-btn-thought" aria-selected="false" aria-controls="pane-thought" data-target="pane-thought">
+      02. Workplace CBT Thought Record
+    </button>
+    <button class="toolkit-tab" role="tab" id="tab-btn-breath" aria-selected="false" aria-controls="pane-breath" data-target="pane-breath">
+      03. 60s Pre-Meeting Calm &amp; Desk Anchor
+    </button>
+  </div>
+
+  <!-- TOOL 1: C.Y.A. INCIDENT FACT-LEDGER & NON-ADVERSARIAL RECAP EMAIL BUILDER -->
+  <section id="pane-ledger" class="toolkit-pane" role="tabpanel" aria-labelledby="tab-btn-ledger">
+    <div id="incident-ledger" class="wb-grid">
+      <div class="wb-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">1. Log Camera-Level Workplace Facts</h2>
+          <button type="button" id="cya-load-sample" class="btn-outline" style="padding:0.35rem 0.8rem;font-size:0.8rem;">Load Sample Scenario</button>
+        </div>
+
+        <div class="calc-field">
+          <label for="cya-type">Workplace Power Scenario</label>
+          <select id="cya-type" class="calc-select">
+            <option value="scope" selected>Shifting Verbal Instructions / 1:1 Scope Change (“Per our chat”)</option>
+            <option value="overload">Impossible Overload / Competing P0 Deadlines (Trade-Off Choice)</option>
+            <option value="goalpost">Moving Promotion / KPI Goalposts (Locking Rubric Criteria)</option>
+            <option value="ambush">Heated Verbal Criticism / Blame Ambush (Calm Operational Pivot)</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="calc-field">
+            <label for="cya-manager">Manager / Stakeholder First Name</label>
+            <input id="cya-manager" class="calc-input" type="text" placeholder="e.g., Victor">
+          </div>
+          <div class="calc-field">
+            <label for="cya-channel">Setting &amp; Witnesses</label>
+            <input id="cya-channel" class="calc-input" type="text" placeholder="e.g., Unrecorded 1:1 Zoom / Standup">
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label for="cya-project">Project or Deliverable Name</label>
+          <input id="cya-project" class="calc-input" type="text" placeholder="e.g., Q1 Billing Migration">
+        </div>
+
+        <div class="calc-field">
+          <label for="cya-facts">What Was Verbally Asked or Stated? (Zero proprietary secrets/PII)</label>
+          <textarea id="cya-facts" class="calc-textarea" placeholder="e.g., Verbally asked to pause automated QA tests and push Phase 1 live by Thursday noon."></textarea>
+        </div>
+
+        <div class="calc-field" style="margin-bottom:0;">
+          <label for="cya-tradeoff">Trade-Off / Active Commitment Impacted</label>
+          <textarea id="cya-tradeoff" class="calc-textarea" placeholder="e.g., Defers edge-case refund validation to Phase 2 next Tuesday and pauses the Analytics dashboard until Friday."></textarea>
+        </div>
+      </div>
+
+      <div class="wb-sheet">
+        <h2 style="margin:0 0 0.85rem;font-family:var(--font-display);font-size:1.3rem;">2. Non-Adversarial Email &amp; Private Fact Ledger</h2>
+
+        <p style="margin:0 0 0.45rem;font-family:var(--font-mono);font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--forest-dark);">
+          A. Ready-to-Send “Helpful Alignment” Email (Zero Ego Clash)
+        </p>
+        <pre class="worksheet-preview" id="cya-email-out" style="max-height:13.5rem;margin-bottom:0.65rem;"></pre>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1.25rem;">
+          <button type="button" id="cya-copy-email" class="btn-workbook" style="font-size:0.84rem;padding:0.48rem 0.95rem;">Copy Alignment Email</button>
+        </div>
+
+        <p style="margin:0 0 0.45rem;font-family:var(--font-mono);font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--clay);">
+          B. Private Personal Device Fact-Ledger Entry (DLP-Safe Markdown)
+        </p>
+        <pre class="worksheet-preview" id="cya-ledger-out" style="max-height:11rem;margin-bottom:0.65rem;"></pre>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          <button type="button" id="cya-copy-ledger" class="btn-outline" style="font-size:0.84rem;padding:0.48rem 0.95rem;">Copy Private Ledger Entry</button>
+          <button type="button" id="cya-clear" class="btn-outline" style="font-size:0.84rem;padding:0.48rem 0.95rem;">Clear Fields</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 2: WORKPLACE CBT THOUGHT RECORD -->
+  <section id="pane-thought" class="toolkit-pane" role="tabpanel" aria-labelledby="tab-btn-thought" hidden>
+    <div id="thought-record" class="wb-grid">
+      <div class="wb-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Workplace Cognitive Restructuring</h2>
+          <button type="button" id="tr-load-sample" class="btn-outline" style="padding:0.35rem 0.8rem;font-size:0.8rem;">Load 4:45 PM Slack Sample</button>
+        </div>
+
+        <div class="calc-field">
+          <label for="tr-situation">1. Triggering Work Event (Camera-level facts: Who, Where, When?)</label>
+          <textarea id="tr-situation" class="calc-textarea" placeholder="e.g., Sent architecture memo at 3:15 PM; director replied 'Got 10 mins at 9:30 tomorrow?' with no context."></textarea>
+        </div>
+
+        <div class="calc-field">
+          <label for="tr-thought">2. Hot Automatic Prediction</label>
+          <textarea id="tr-thought" class="calc-textarea" placeholder="e.g., She hates the proposal, thinks I'm out of my depth, and is preparing to put me on a PIP."></textarea>
+        </div>
+
+        <div class="calc-field">
+          <label for="tr-emotion">
+            <span>3. Primary Emotion &amp; Initial Intensity</span>
+            <code id="tr-before-label">80%</code>
+          </label>
+          <div style="display:grid;grid-template-columns:11.5rem 1fr;gap:0.65rem;align-items:center;">
+            <select id="tr-emotion" class="calc-select">
+              <option value="Anxiety / Dread" selected>Anxiety / Dread</option>
+              <option value="Imposter Shame">Imposter Shame</option>
+              <option value="Anger / Resentment">Anger / Resentment</option>
+              <option value="Exhaustion / Defeat">Exhaustion / Defeat</option>
+              <option value="Guilt">Guilt</option>
+            </select>
+            <input id="tr-before" class="calc-range" type="range" min="0" max="100" step="5" value="80">
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label>4. Check Active Workplace Distortions</label>
+          <div class="distortion-grid" id="tr-distortions">
+            <label class="distortion-item"><input type="checkbox" value="Catastrophizing"><span><strong>Catastrophizing</strong> (leaping straight to firing/PIP)</span></label>
+            <label class="distortion-item"><input type="checkbox" value="Mind Reading"><span><strong>Mind Reading</strong> (assuming hostile boss intent)</span></label>
+            <label class="distortion-item"><input type="checkbox" value="All-or-Nothing"><span><strong>All-or-Nothing</strong> (flawless or incompetent)</span></label>
+            <label class="distortion-item"><input type="checkbox" value="Emotional Reasoning"><span><strong>Emotional Reasoning</strong> ("I feel dread, so I'm in trouble")</span></label>
+            <label class="distortion-item"><input type="checkbox" value="Discounting Track Record"><span><strong>Discounting History</strong> (ignoring strong past deliverables)</span></label>
+            <label class="distortion-item"><input type="checkbox" value="Personalization"><span><strong>Personalization</strong> (blaming self for org chaos)</span></label>
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label for="tr-evidence-against">5. Objective Evidence AGAINST the Prediction</label>
+          <textarea id="tr-evidence-against" class="calc-textarea" placeholder="e.g., Her calendar had four back-to-back Q1 budget reviews today; two weeks ago she sent the exact same 6-word note just to approve scope."></textarea>
+        </div>
+
+        <div class="calc-field">
+          <label for="tr-balanced">6. Grounded, Realistic Alternative Appraisal</label>
+          <textarea id="tr-balanced" class="calc-textarea" placeholder="e.g., A 6-word Slack ping sent between budget meetings reflects low typing time, not hidden rage. Even if she wants edits, early memos exist to gather trade-offs."></textarea>
+        </div>
+
+        <div class="calc-field" style="margin-bottom:0;">
+          <label for="tr-after">
+            <span>7. Re-Rate Emotion Intensity After Audit</span>
+            <code id="tr-after-label">30%</code>
+          </label>
+          <input id="tr-after" class="calc-range" type="range" min="0" max="100" step="5" value="30">
+        </div>
+      </div>
+
+      <div class="wb-sheet">
+        <h2 style="margin:0 0 1.05rem;font-family:var(--font-display);font-size:1.3rem;">Distress Shift &amp; Exportable Summary</h2>
+
+        <div class="relief-banner">
+          <span style="font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--forest-dark);">Measured Emotional Shift</span>
+          <div class="relief-num" id="tr-delta-num">-50 pts</div>
+          <div style="font-size:0.9rem;color:var(--ink-body);margin-top:0.2rem;" id="tr-delta-note">
+            Anxiety / Dread dropped from 80% → 30%
+          </div>
+        </div>
+
+        <div class="calc-breakdown">
+          <div class="calc-stat">
+            <span>Initial Distress</span>
+            <strong id="tr-stat-before">80%</strong>
+          </div>
+          <div class="calc-stat">
+            <span>Post-Audit</span>
+            <strong id="tr-stat-after">30%</strong>
+          </div>
+          <div class="calc-stat">
+            <span>Distortions Caught</span>
+            <strong id="tr-stat-dist">0</strong>
+          </div>
+        </div>
+
+        <p style="margin:0 0 0.5rem;font-family:var(--font-mono);font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--clay);">
+          Markdown Record (Stored Only on Your Device)
+        </p>
+        <pre class="worksheet-preview" id="tr-markdown-out"></pre>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.95rem;">
+          <button type="button" id="tr-copy-btn" class="btn-workbook">Copy Thought Record</button>
+          <button type="button" id="tr-clear-btn" class="btn-outline">Clear Draft</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 3: PRE-MEETING BREATHING PACER & 5-4-3-2-1 DESK ANCHOR -->
+  <section id="pane-breath" class="toolkit-pane" role="tabpanel" aria-labelledby="tab-btn-breath" hidden>
+    <div id="breathing-grounding" class="wb-grid">
+      <div class="wb-sheet">
+        <h2 style="margin:0 0 1rem;font-family:var(--font-display);font-size:1.3rem;">Pre-1:1 &amp; Meeting Ambush Breathing Pacer</h2>
+
+        <div class="calc-field">
+          <label for="breath-pattern">Respiratory Cadence</label>
+          <select id="breath-pattern" class="calc-select">
+            <option value="sigh" selected>Physiological Sigh (3s Inhale + 1.5s Sip → 7s Slow Exhale — Fast Heart-Rate Brake)</option>
+            <option value="box">Box Breathing 4-4-4-4 (Pre-Presentation &amp; Executive Review Composure)</option>
+            <option value="478">4-7-8 Parasympathetic Cadence (Sunday-Night / 2 A.M. Work Insomnia)</option>
+          </select>
+        </div>
+
+        <div class="breath-stage" aria-live="polite">
+          <span style="font-family:var(--font-mono);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--forest-dark);" id="breath-cycle-count">Ready · Cycle 0 of 6</span>
+          <div class="breath-orb" id="breath-orb">
+            <span class="breath-phase-text" id="breath-phase">Press Start</span>
+            <span class="breath-timer-num" id="breath-seconds">0.0s</span>
+          </div>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);max-width:24rem;" id="breath-hint">
+            Run 3–4 quiet cycles before unmuting or replying to a hostile message so prefrontal clarity comes back online.
+          </p>
+        </div>
+
+        <div style="display:flex;gap:0.65rem;">
+          <button type="button" id="breath-toggle-btn" class="btn-workbook">Start 60s Calm Pacer</button>
+          <button type="button" id="breath-reset-btn" class="btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <div class="wb-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">5-4-3-2-1 Desk &amp; Zoom Grounding Anchor</h2>
+          <span class="modality-pill" id="grounding-progress">0 / 5 Anchored</span>
+        </div>
+        <p style="margin:0 0 1rem;font-size:0.93rem;color:var(--ink-muted);">
+          When ambushed in a meeting or rattled by an aggressive email, anchor externally before typing a single word:
+        </p>
+
+        <div class="grounding-list" id="grounding-checklist">
+          <label class="grounding-step"><input type="checkbox"><span><strong>5 Visual Edges Off-Screen</strong> — Look past your monitor at five neutral objects or wall edges.</span></label>
+          <label class="grounding-step"><input type="checkbox"><span><strong>4 Physical Contact Points</strong> — Both heels flat on the floor, wrists resting heavy, shoulders dropped.</span></label>
+          <label class="grounding-step"><input type="checkbox"><span><strong>3 Ambient Room Sounds</strong> — HVAC hum, street noise, quiet room tone outside the call.</span></label>
+          <label class="grounding-step"><input type="checkbox"><span><strong>2 Slow Nasal Breaths</strong> — Unclench your jaw and let the exhale last twice as long as the inhale.</span></label>
+          <label class="grounding-step"><input type="checkbox"><span><strong>1 Tactical Rule</strong> — “I never reply from adrenaline; boring, timestamped facts protect me.”</span></label>
+        </div>
+
+        <button type="button" id="grounding-reset-btn" class="btn-outline" style="margin-top:1rem;">Uncheck All Anchors</button>
+      </div>
+    </div>
+  </section>
+
+  <article class="reading-sheet" style="max-width:52rem;">
+    <div class="prose no-dropcap">
+      {{ section.content | safe }}
+    </div>
+  </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/self-help-toolkit.js" defer></script>
+{% endblock %}

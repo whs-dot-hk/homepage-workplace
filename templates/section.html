@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} Self-Help Protocols &amp; Worksheets — {{ config.title }}{% endblock %}
+{% block description %}{{ section.description }}{% endblock %}
+{% block og_title %}{{ section.title }} — {{ config.title }}{% endblock %}
+{% block og_description %}{{ section.description }}{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ config.extra.site_url }}/" },
+      { "@type": "ListItem", "position": 2, "name": {{ section.title | json_encode | safe }} }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": {{ section.title | json_encode | safe }},
+    "description": {{ section.description | json_encode | safe }},
+    "url": "{{ section.permalink | safe }}",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "WHS Psychology",
+      "url": "{{ config.extra.site_url }}/"
+    },
+    "author": {
+      "@type": "Person",
+      "name": {{ config.extra.author_name | json_encode | safe }},
+      "url": "{{ config.extra.site_url }}/about/"
+    }
+  }
+]
+</script>
+{% endblock %}
+
+{% block content %}
+<header class="chapter-hero">
+  <div class="wrap">
+    <nav class="crumb-trail" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ section.title }}</span>
+    </nav>
+    {% if section.extra.eyebrow %}
+    <p class="kicker">{{ section.extra.eyebrow }}</p>
+    {% endif %}
+    <h1 class="display-headline" style="font-size:clamp(2rem,3.4vw,2.7rem);">{{ section.title }}</h1>
+    <p class="lead-paragraph" style="margin-bottom:0;">{{ section.description }}</p>
+    {% if section.content %}
+    <div class="prose category-intro-prose chapter-intro-prose">
+      {{ section.content | safe }}
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<section class="wrap" style="padding:2.5rem 0 3.5rem;" aria-label="{{ section.title }} protocols">
+  <div class="dossier-grid">
+    {% for page in section.pages %}
+      {% include "partials/article-card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

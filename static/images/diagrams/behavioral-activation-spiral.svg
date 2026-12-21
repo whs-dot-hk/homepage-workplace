@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" role="img" aria-labelledby="baTitle baDesc">
+  <title id="baTitle">Depletion Avoidance Cycle vs. Behavioral Activation Momentum</title>
+  <desc id="baDesc">Side-by-side comparison of the low-mood withdrawal trap where waiting for motivation shrinks reward signals versus Behavioral Activation where micro-actions precede motivation.</desc>
+  <rect width="820" height="340" rx="14" fill="#f6f1e8"/>
+  <rect x="16" y="16" width="788" height="308" rx="10" fill="#fffdf9" stroke="#d9d0c1"/>
+
+  <text x="36" y="48" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1d4b3b" letter-spacing="1">BEHAVIORAL ACTIVATION MECHANICS</text>
+  <text x="36" y="72" font-family="Georgia, serif" font-size="20" font-weight="600" fill="#111827">Inside-Out Trap (“Wait Until I Feel Ready”) vs. Outside-In Activation</text>
+
+  <!-- Left Panel: Depletion Loop -->
+  <rect x="36" y="96" width="356" height="206" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="54" y="122" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#991b1b">THE DEPLETION &amp; WITHDRAWAL LOOP</text>
+
+  <rect x="54" y="138" width="146" height="54" rx="7" fill="#fffdf9" stroke="#f87171"/>
+  <text x="66" y="160" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Fatigue / Low Mood</text>
+  <text x="66" y="178" font-family="Inter, sans-serif" font-size="11" fill="#5f6c7b">Flat reward prediction</text>
+
+  <rect x="226" y="138" width="148" height="54" rx="7" fill="#fffdf9" stroke="#f87171"/>
+  <text x="238" y="160" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Pull Back &amp; Delay</text>
+  <text x="238" y="178" font-family="Inter, sans-serif" font-size="11" fill="#5f6c7b">Cancel plans, scroll</text>
+
+  <rect x="110" y="222" width="212" height="58" rx="7" fill="#fffdf9" stroke="#ef4444"/>
+  <text x="124" y="245" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#991b1b">Zero Mastery + Rising Guilt</text>
+  <text x="124" y="264" font-family="Inter, sans-serif" font-size="11" fill="#5f6c7b">Piles grow → deeper exhaustion</text>
+
+  <path d="M200 165 L224 165" stroke="#dc2626" stroke-width="2"/>
+  <path d="M300 192 L270 222" stroke="#dc2626" stroke-width="2"/>
+  <path d="M150 222 L125 192" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- Right Panel: Activation Loop -->
+  <rect x="424" y="96" width="360" height="206" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="442" y="122" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#047857">OUTSIDE-IN MICRO-ACTIVATION LOOP</text>
+
+  <rect x="442" y="138" width="152" height="54" rx="7" fill="#fffdf9" stroke="#10b981"/>
+  <text x="454" y="160" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">10-Min Micro-Action</text>
+  <text x="454" y="178" font-family="Inter, sans-serif" font-size="11" fill="#047857">Friction ≤ 3/10 (scheduled)</text>
+
+  <rect x="616" y="138" width="150" height="54" rx="7" fill="#fffdf9" stroke="#10b981"/>
+  <text x="628" y="160" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Mastery / Pleasure</text>
+  <text x="628" y="178" font-family="Inter, sans-serif" font-size="11" fill="#5f6c7b">Sensory or order cue</text>
+
+  <rect x="498" y="222" width="222" height="58" rx="7" fill="#fffdf9" stroke="#059669"/>
+  <text x="512" y="245" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#047857">Reward Circuit Re-Calibration</text>
+  <text x="512" y="264" font-family="Inter, sans-serif" font-size="11" fill="#5f6c7b">Energy &amp; motivation follow action</text>
+
+  <path d="M594 165 L614 165" stroke="#059669" stroke-width="2"/>
+  <path d="M688 192 L658 222" stroke="#059669" stroke-width="2"/>
+  <path d="M542 222 L515 192" stroke="#059669" stroke-width="2"/>
+</svg>

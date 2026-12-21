@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block progress %}
+<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ config.extra.site_url }}/" },
+      { "@type": "ListItem", "position": 2, "name": {{ page.extra.category | default(value="Workplace Protocols") | json_encode | safe }}, "item": "{{ config.extra.site_url }}/{{ page.extra.category_slug }}/" },
+      { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | safe }} }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | json_encode | safe }},
+    "description": {{ page.description | json_encode | safe }},
+    "articleSection": {{ page.extra.category | default(value="Workplace Psychology") | json_encode | safe }},
+    "educationalUse": "Workplace Communication Script & Self-Help Worksheet",
+    "wordCount": {{ page.word_count }},
+    "timeRequired": "PT{{ page.reading_time }}M",
+    "datePublished": {{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") | json_encode | safe }},
+    "dateModified": {{ page.updated | default(value=page.date) | date(format="%Y-%m-%dT%H:%M:%SZ") | json_encode | safe }},
+    "inLanguage": "en",
+    "mainEntityOfPage": "{{ config.extra.site_url }}{{ current_path }}",
+    "author": {
+      "@type": "Person",
+      "name": {{ config.extra.author_name | json_encode | safe }},
+      "jobTitle": {{ config.extra.author_role | json_encode | safe }},
+      "url": "{{ config.extra.site_url }}/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WHS Workplace Psychology",
+      "url": "{{ config.extra.site_url }}/"
+    }
+  }
+]
+</script>
+{% endblock %}
+
+{% block content %}
+<header class="journal-article-header">
+  <div class="wrap journal-header-inner">
+    <nav class="crumb-trail" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/{{ page.extra.category_slug }}/">{{ page.extra.category }}</a>
+      <span aria-hidden="true">/</span>
+      <span>Protocol</span>
+    </nav>
+
+    <div class="dossier-meta">
+      <a class="modality-pill" href="/{{ page.extra.category_slug }}/">{{ page.extra.category }}</a>
+      {% if page.extra.modality %}<span class="modality-pill" style="background:var(--paper-tint);color:var(--ink);">{{ page.extra.modality }}</span>{% endif %}
+      {% if page.extra.worksheet %}<span class="worksheet-tag">Script / Worksheet: {{ page.extra.worksheet }}</span>{% endif %}
+    </div>
+
+    <h1 class="journal-article-title">{{ page.title }}</h1>
+    <p class="journal-article-deck">{{ page.description }}</p>
+
+    <div class="editorial-credit-bar">
+      <div>
+        By <strong><a href="/about/">{{ config.extra.author_name }}</a></strong> ({{ config.extra.author_role }})
+      </div>
+      <div>
+        Published <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%b %e, %Y") }}</time>
+        {% if page.updated and page.updated != page.date %}
+        · Reviewed <time datetime="{{ page.updated | date(format='%Y-%m-%d') }}">{{ page.updated | date(format="%b %e, %Y") }}</time>
+        {% endif %}
+        · {{ page.reading_time }} min read ({{ page.word_count }} words)
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap journal-body-grid">
+  <aside class="chapter-rail" aria-label="Guide outline and workbook tools">
+    {% if page.toc %}
+    <nav class="rail-card">
+      <p class="rail-heading">Protocol Outline</p>
+      <ol class="rail-toc">
+        {% for h in page.toc %}
+        <li><a href="#{{ h.id }}">{{ h.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <div class="rail-card">
+      <p class="rail-heading">Private C.Y.A. Builder</p>
+      <p style="margin:0 0 0.75rem;font-size:0.88rem;line-height:1.52;color:var(--ink-muted);">
+        Draft a polite “Per our 1:1” alignment email or run a CBT Thought Record 100% locally in your browser:
+      </p>
+      <a class="btn-workbook" href="/toolkit/" style="width:100%;justify-content:center;font-size:0.84rem;">Open Workplace Workbook →</a>
+    </div>
+  </aside>
+
+  <div class="reading-sheet-col">
+    <article class="reading-sheet">
+      <div class="protocol-brief" aria-label="Protocol at a glance">
+        <div class="brief-item">
+          <span>Research Framework</span>
+          <strong>{{ page.extra.modality | default(value="Organizational Psychology & CBT") }}</strong>
+        </div>
+        <div class="brief-item">
+          <span>Included Script / Tool</span>
+          <strong>{{ page.extra.worksheet | default(value="Printable Script") }}</strong>
+        </div>
+        <div class="brief-item">
+          <span>Quick Action</span>
+          <strong><a href="#practice-worksheet">Jump to Copyable Script ↓</a></strong>
+        </div>
+      </div>
+
+      <div class="prose">
+        {{ page.content | safe }}
+      </div>
+
+      <aside class="clinical-note" aria-label="Educational scope, legal, and clinical disclaimer">
+        <strong>Educational Scope — Not Employment Legal Advice or Clinical Therapy</strong>
+        This protocol translates peer-reviewed organizational psychology and CBT research into practical workplace communication and self-regulation skills. Employment statutes differ sharply by jurisdiction (e.g., Hong Kong’s <em>Employment Ordinance Cap. 57</em>, US at-will labor law, and UK/EU dismissal law), so consult a qualified employment lawyer before signing severance agreements or filing statutory claims. Named walkthroughs are composite teaching scenarios. If workplace stress causes severe clinical impairment or thoughts of self-harm, reach a licensed clinician or free 24/7 helpline on our <a href="/crisis-resources/">Crisis Support Directory</a>.
+      </aside>
+    </article>
+
+    {% if page.lower or page.higher %}
+    <nav class="chapter-pager" aria-label="Sequential chapter navigation">
+      {% if page.higher %}
+      <a class="pager-box" href="{{ page.higher.permalink | safe }}">
+        <span class="pager-dir">← Previous Protocol in {{ page.extra.category }}</span>
+        <span class="pager-title">{{ page.higher.title }}</span>
+      </a>
+      {% endif %}
+      {% if page.lower %}
+      <a class="pager-box" href="{{ page.lower.permalink | safe }}">
+        <span class="pager-dir">Next Protocol in {{ page.extra.category }} →</span>
+        <span class="pager-title">{{ page.lower.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <footer class="author-colophon" aria-label="About the author">
+      <h3>About This Guide · <a href="/about/" style="color:inherit;">{{ config.extra.author_name }}</a></h3>
+      <p style="margin:0 0 0.65rem;color:var(--ink-muted);">{{ config.extra.author_bio }}</p>
+      <p style="margin:0;font-size:0.84rem;color:var(--ink-subtle);">
+        Review our <a href="/editorial-policy/">Editorial &amp; Evidence Policy</a> or send feedback to <a href="mailto:{{ config.extra.author_email }}">{{ config.extra.author_email }}</a>.
+      </p>
+    </footer>
+
+    {% set cat_sec = get_section(path=page.extra.category_slug ~ "/_index.md") %}
+    <section class="related-guides" style="margin-top:2.25rem;" aria-label="Related workplace protocols">
+      <p class="kicker" style="margin-bottom:0.25rem;">Continue Building Your Playbook</p>
+      <h2 class="chapter-title" style="font-size:1.45rem;margin-bottom:1.1rem;">More Protocols in {{ page.extra.category }}</h2>
+      <div class="dossier-grid">
+        {% set_global shown = 0 %}
+        {% for other in cat_sec.pages %}
+          {% if other.permalink != page.permalink and shown < 4 %}
+            {% set_global shown = shown + 1 %}
+            {% set card_page = other %}
+            {% include "partials/article-card.html" %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

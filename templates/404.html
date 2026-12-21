@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{# Never serve AdSense scripts on 404 error screens (AdSense policy requirement) #}
+{% block adsense %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block title %}Page Not Found (404) — {{ config.title }}{% endblock %}
+{% block description %}The requested URL could not be found on WHS Workplace Psychology.{% endblock %}
+
+{% block content %}
+<div class="wrap" style="padding:3.5rem 0 4.5rem;max-width:50rem;">
+  <article class="reading-sheet">
+    <p class="kicker">HTTP 404 · Page Not Found</p>
+    <h1 class="journal-article-title">We could not find a workplace protocol at that address.</h1>
+    <p class="journal-article-deck">
+      Browse one of our four workplace self-defense chapters below, or open the private browser workbook directly:
+    </p>
+
+    <div class="dossier-grid" style="margin-top:1.75rem;">
+      {% for cat in config.extra.categories %}
+      <a class="wb-card" href="/{{ cat.slug }}/">
+        <div>
+          <span class="kicker" style="margin-bottom:0.2rem;">Chapter 0{{ loop.index }} · {{ cat.eyebrow }}</span>
+          <h3>{{ cat.title }}</h3>
+          <p>{{ cat.desc }}</p>
+        </div>
+        <span class="wb-card-cta">Open Chapter 0{{ loop.index }} →</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <p style="margin-top:2rem;">
+      <a href="/">← Return to Homepage &amp; Protocol Search</a> · <a href="/toolkit/">Private C.Y.A. &amp; CBT Workbook</a> · <a href="/crisis-resources/">24/7 Crisis Helplines</a>
+    </p>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{# Disable AdSense Auto Ads on non-monetized trust, crisis support, contact, and legal pages #}
+{% block adsense %}{% endblock %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+
+{% block content %}
+<div class="wrap" style="padding:2.5rem 0 4rem;max-width:52rem;">
+  <nav class="governance-tabs" aria-label="Publication policies, crisis resources, and information">
+    <a class="gov-tab{% if current_path == '/about/' %} is-active{% endif %}" href="/about/">About &amp; Scope</a>
+    <a class="gov-tab{% if current_path == '/editorial-policy/' %} is-active{% endif %}" href="/editorial-policy/">Editorial Policy</a>
+    <a class="gov-tab{% if current_path == '/crisis-resources/' %} is-active{% endif %}" href="/crisis-resources/">24/7 Crisis Support</a>
+    <a class="gov-tab{% if current_path == '/contact/' %} is-active{% endif %}" href="/contact/">Contact</a>
+    <a class="gov-tab{% if current_path == '/privacy/' %} is-active{% endif %}" href="/privacy/">Privacy Policy</a>
+    <a class="gov-tab{% if current_path == '/terms/' %} is-active{% endif %}" href="/terms/">Terms &amp; Disclaimer</a>
+  </nav>
+
+  <article class="reading-sheet">
+    <header style="margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--rule);">
+      <p class="kicker">Publication Transparency, Safety &amp; Governance</p>
+      <h1 class="journal-article-title" style="font-size:clamp(1.85rem,3.2vw,2.45rem);">{{ page.title }}</h1>
+      <p class="journal-article-deck" style="margin-bottom:0;">{{ page.description }}</p>
+    </header>
+
+    <div class="prose no-dropcap">
+      {{ page.content | safe }}
+    </div>
+  </article>
+</div>
+{% endblock %}

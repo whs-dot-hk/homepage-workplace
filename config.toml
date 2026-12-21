@@ -1,0 +1,50 @@
+base_url = "https://workplace.whs.hk"
+title = "WHS Workplace Psychology"
+description = "Applied organizational psychology, difficult-boss survival scripts, C.Y.A. paper-trail templates, PIP defense protocols, and private CBT burnout tools for working professionals."
+compile_sass = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+build_search_index = false
+minify_html = false
+generate_sitemap = true
+
+[markdown]
+smart_punctuation = true
+external_links_target_blank = true
+external_links_no_follow = false
+external_links_no_referrer = true
+
+[extra]
+site_url = "https://workplace.whs.hk"
+main_site_url = "https://whs.hk"
+adsense_client = "ca-pub-7747712454888576"
+author_name = "Wong Heung Sang"
+author_role = "Software & Systems Engineer · Organizational Behavior Writer"
+author_location = "Hong Kong"
+author_email = "contact@whs.hk"
+author_youtube = "https://www.youtube.com/@swimming-bookstore"
+author_bio = "Wong Heung Sang is a Hong Kong-based software and systems engineer who translates peer-reviewed organizational psychology, power-asymmetry research, and cognitive-behavioral (CBT/ACT) frameworks into practical workplace survival scripts, C.Y.A. documentation templates, and 100% local browser workbooks."
+
+[[extra.categories]]
+title = "Bad Bosses & Power"
+slug = "bad-bosses-power"
+eyebrow = "Abusive Supervision & Upward Defense"
+desc = "Non-adversarial paper trails, micromanager de-escalation, volatile boss scripts, HR reality checks, workload trade-offs, and skip-level tactics."
+
+[[extra.categories]]
+title = "Office Politics & PIPs"
+slug = "office-politics-pip"
+eyebrow = "Reputation Defense & Performance Traps"
+desc = "Surviving unfair PIPs, reclaiming stolen credit, countering scapegoating, corporate gaslighting & DARVO, and unblocking passive-aggressive peers."
+
+[[extra.categories]]
+title = "Work Anxiety & Imposter"
+slug = "work-anxiety-overthinking"
+eyebrow = "CBT for High-Pressure Work"
+desc = "Stopping 4:45 PM Slack-message catastrophizing, staff-level imposter syndrome, spec perfectionism, meeting speaking anxiety, and panic surges."
+
+[[extra.categories]]
+title = "Burnout & Exit Strategy"
+slug = "burnout-career-exit"
+eyebrow = "Energy Recovery & Career Decisions"
+desc = "Occupational burnout audits, task-dread procrastination, workplace fawning recovery, 2 A.M. Sunday insomnia resets, and ACT stay-or-quit matrices."

@@ -1,0 +1,23 @@
+{% set item = card_page | default(value=page) %}
+<article class="dossier-card">
+  <div>
+    <div class="dossier-meta">
+      {% if item.extra.modality %}
+      <span class="modality-pill">{{ item.extra.modality }}</span>
+      {% elif item.extra.category %}
+      <a class="modality-pill" href="/{{ item.extra.category_slug }}/">{{ item.extra.category }}</a>
+      {% endif %}
+      {% if item.extra.worksheet %}
+      <span class="worksheet-tag">Worksheet: {{ item.extra.worksheet }}</span>
+      {% endif %}
+    </div>
+    <h3 class="dossier-title">
+      <a href="{{ item.permalink | safe }}">{{ item.title }}</a>
+    </h3>
+    <p class="dossier-summary">{{ item.description }}</p>
+  </div>
+  <div class="dossier-footer">
+    <span>{{ item.extra.category }} · <time datetime="{{ item.date | date(format='%Y-%m-%d') }}">{{ item.date | date(format="%b %e, %Y") }}</time></span>
+    <span>{{ item.reading_time }} min read</span>
+  </div>
+</article>
